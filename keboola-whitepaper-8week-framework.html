@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 8-12 Week PE Financial Data Foundation Framework - Keboola</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #097CF7;
+  --navy:    #002151;
+  --yellow:  #FFBB0A;
+  --white:   #ffffff;
+  --offwhite:#f7f9fc;
+  --text:    #1a1a2e;
+  --gray:    #5a6d8a;
+  --light:   #eef3fb;
+  --border:  #dce5f0;
+  --green:   #0ea66e;
+  --teal:    #0a7a8a;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #c8d4e8;
+  color: var(--text);
+  font-size: 9.5pt;
+  line-height: 1.65;
+}
+
+.page {
+  width: 210mm;
+  background: var(--white);
+  margin: 0 auto 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,33,81,0.18);
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover { background: var(--navy); }
+
+.cover-hero-bg {
+  position: absolute;
+  top: -60px; right: -40px;
+  font-size: 420pt;
+  font-weight: 900;
+  color: white;
+  opacity: 0.03;
+  line-height: 1;
+  letter-spacing: -24px;
+  transform: rotate(-5deg);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cover-geo-y {
+  position: absolute; top: 0; right: 0;
+  width: 200px; height: 200px;
+  background: var(--yellow);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  z-index: 2;
+}
+
+.cover-geo-b {
+  position: absolute; top: 0; right: 0;
+  width: 110px; height: 110px;
+  background: var(--blue);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  z-index: 3;
+  opacity: 0.9;
+}
+
+.cover-geo-slash {
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 80px;
+  background: var(--blue);
+  clip-path: polygon(0 100%, 100% 100%, 100% 40%, 0 80%);
+  opacity: 0.12;
+  z-index: 2;
+}
+
+.cover-inner {
+  position: relative; z-index: 4;
+  padding: 52px 56px 0;
+  flex: 1; display: flex; flex-direction: column;
+}
+
+.cover-keboola {
+  font-size: 9pt; font-weight: 800; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--yellow); margin-bottom: 4px;
+}
+
+.cover-doc-type {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 7pt; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 60px;
+}
+.cover-doc-type::before {
+  content: ''; width: 24px; height: 2px; background: var(--yellow); display: inline-block;
+}
+
+.cover-h1 {
+  font-size: 33pt; font-weight: 900; color: var(--white);
+  line-height: 1.03; max-width: 440px; margin-bottom: 0; letter-spacing: -1px;
+}
+.cover-h1-accent { color: var(--yellow); display: block; }
+
+.cover-rule { width: 48px; height: 3px; background: var(--yellow); margin: 22px 0; }
+
+.cover-subtitle {
+  font-size: 10pt; font-weight: 400; color: rgba(255,255,255,0.6);
+  max-width: 390px; line-height: 1.65; margin-bottom: 10px;
+}
+
+.cover-for {
+  font-size: 7.5pt; font-weight: 600; color: rgba(255,255,255,0.28);
+  letter-spacing: 0.3px; margin-bottom: 36px;
+}
+
+/* Deal type strip */
+.deal-types-cover {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.1);
+}
+.dt-cover-cell {
+  padding: 14px 16px; border-right: 1px solid rgba(255,255,255,0.08);
+}
+.dt-cover-cell:last-child { border-right: none; }
+.dt-cover-cell-type {
+  font-size: 7pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.dt-cover-cell:nth-child(1) .dt-cover-cell-type { color: var(--yellow); }
+.dt-cover-cell:nth-child(2) .dt-cover-cell-type { color: #7cb9ff; }
+.dt-cover-cell:nth-child(3) .dt-cover-cell-type { color: #5de6c2; }
+.dt-cover-cell-weeks {
+  font-size: 20pt; font-weight: 900; letter-spacing: -1px; line-height: 1; margin-bottom: 4px;
+}
+.dt-cover-cell:nth-child(1) .dt-cover-cell-weeks { color: var(--yellow); }
+.dt-cover-cell:nth-child(2) .dt-cover-cell-weeks { color: #7cb9ff; }
+.dt-cover-cell:nth-child(3) .dt-cover-cell-weeks { color: #5de6c2; }
+.dt-cover-cell-label { font-size: 7pt; color: rgba(255,255,255,0.3); line-height: 1.4; }
+
+.cover-toc { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; margin-bottom: 40px; }
+.cover-toc-label {
+  font-size: 6.5pt; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-bottom: 14px;
+}
+.cover-toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+.cover-toc-item {
+  font-size: 7.5pt; color: rgba(255,255,255,0.45); display: flex; gap: 10px;
+  align-items: flex-start; line-height: 1.5;
+}
+.cover-toc-item::before { content: '—'; color: var(--yellow); flex-shrink: 0; font-weight: 900; }
+
+.cover-footer {
+  position: relative; z-index: 4;
+  background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 14px 56px; display: flex; justify-content: space-between; align-items: center; margin-top: auto;
+}
+.cover-footer-left { font-size: 7pt; color: rgba(255,255,255,0.25); }
+.cover-footer-right { font-size: 7.5pt; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+
+.cp { padding: 0; flex: 1; display: flex; flex-direction: column; }
+
+.page-top-bar {
+  height: 6px; background: var(--blue); flex-shrink: 0; position: relative;
+}
+.page-top-bar::after {
+  content: ''; position: absolute; left: 0; top: 0; width: 32px; height: 100%; background: var(--yellow);
+}
+
+.page-body { padding: 28px 52px 32px; display: flex; flex-direction: column; }
+
+.running-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 26px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.rh-logo { font-size: 7pt; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); }
+.rh-title { font-size: 7pt; color: var(--gray); font-style: italic; }
+
+.sec {
+  position: relative; margin: 28px -52px 20px; padding: 14px 52px 16px;
+  overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.sec-ghost {
+  position: absolute; top: -28px; left: 24px; font-size: 130pt; font-weight: 900;
+  color: var(--navy); opacity: 0.04; line-height: 1; letter-spacing: -8px;
+  pointer-events: none; user-select: none;
+}
+.sec-label { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
+.sec-num { font-size: 8pt; font-weight: 900; letter-spacing: 1.5px; color: var(--blue); flex-shrink: 0; }
+.sec-title { font-size: 11pt; font-weight: 800; color: var(--navy); letter-spacing: -0.2px; line-height: 1.25; }
+.sec-first { margin-top: 0; border-top: none; }
+
+h2 { font-size: 22pt; font-weight: 900; color: var(--navy); line-height: 1.08; letter-spacing: -0.8px; margin-bottom: 16px; }
+
+h3 {
+  font-size: 8pt; font-weight: 700; color: var(--blue);
+  margin-bottom: 10px; margin-top: 20px; letter-spacing: 1px; text-transform: uppercase;
+}
+
+p { font-size: 9pt; line-height: 1.72; color: #2a2a3e; margin-bottom: 11px; }
+
+ul { list-style: none; margin-bottom: 14px; padding: 0; }
+ul li { font-size: 9pt; padding-left: 18px; position: relative; margin-bottom: 5px; line-height: 1.6; color: #2a2a3e; }
+ul li::before { content: '—'; position: absolute; left: 0; color: var(--blue); font-weight: 900; font-size: 8pt; }
+
+.stat-strip { display: grid; gap: 0; margin: 22px 0; }
+.stat-strip-3 { grid-template-columns: 1fr 1fr 1fr; }
+.stat-strip-2 { grid-template-columns: 1fr 1fr; }
+
+.stat-cell { padding: 18px 20px 14px; border-top: 3px solid var(--border); border-right: 1px solid var(--border); background: var(--white); }
+.stat-cell:last-child { border-right: none; }
+.stat-strip-3 .stat-cell:first-child  { border-top-color: var(--yellow); }
+.stat-strip-3 .stat-cell:nth-child(2) { border-top-color: var(--blue); }
+.stat-strip-3 .stat-cell:last-child   { border-top-color: var(--green); }
+.stat-strip-2 .stat-cell:first-child  { border-top-color: var(--blue); }
+.stat-strip-2 .stat-cell:last-child   { border-top-color: var(--green); }
+
+.stat-big { font-size: 34pt; font-weight: 900; color: var(--navy); line-height: 1; letter-spacing: -2px; margin-bottom: 8px; }
+.stat-big.yellow { color: var(--yellow); }
+.stat-big.blue   { color: var(--blue); }
+.stat-big.green  { color: var(--green); }
+.stat-strip-3 .stat-cell:first-child  .stat-big { color: var(--yellow); }
+.stat-strip-3 .stat-cell:nth-child(2) .stat-big { color: var(--blue); }
+.stat-strip-3 .stat-cell:last-child   .stat-big { color: var(--green); }
+.stat-strip-2 .stat-cell:first-child  .stat-big { color: var(--blue); }
+.stat-strip-2 .stat-cell:last-child   .stat-big { color: var(--green); }
+.stat-desc { font-size: 7.5pt; color: var(--gray); line-height: 1.5; }
+
+.pq { position: relative; padding: 6px 0 12px 56px; margin: 22px 0; }
+.pq::before { content: '\201C'; position: absolute; top: -16px; left: -4px; font-size: 72pt; font-weight: 900; color: var(--blue); line-height: 1; opacity: 0.2; }
+.pq p { font-size: 10pt; font-style: italic; color: var(--navy); font-weight: 600; line-height: 1.6; margin: 0; }
+.pq.yellow::before { color: var(--yellow); opacity: 0.5; }
+.pq.yellow p       { color: var(--text); }
+.pq.green::before  { color: var(--green); opacity: 0.35; }
+.pq.green p        { color: var(--text); }
+.pq.dark { padding-left: 56px; }
+.pq.dark::before { color: var(--yellow); opacity: 0.5; }
+.pq.dark p       { color: rgba(255,255,255,0.8); }
+
+.callout { border-left: 4px solid var(--yellow); padding: 14px 18px; margin: 18px 0; background: var(--offwhite); }
+.callout strong { display: block; font-size: 8.5pt; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+.callout p { font-size: 8.5pt; color: var(--gray); margin: 0; line-height: 1.6; }
+.callout.red   { border-left-color: #dc2626; background: #fff5f5; }
+.callout.blue  { border-left-color: var(--blue); background: var(--light); }
+.callout.green { border-left-color: var(--green); background: #f4fbf7; }
+.callout.teal  { border-left-color: var(--teal); background: #f0f9fb; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); margin: 18px 0; }
+.tcol { background: var(--white); padding: 18px 18px 16px; }
+.tcol-head { font-size: 8pt; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; padding: 7px 10px; margin: -18px -18px 14px; }
+.tcol-head.red   { background: #fef2f2; color: #dc2626; border-bottom: 2px solid #dc2626; }
+.tcol-head.green { background: #f4fbf7; color: var(--green); border-bottom: 2px solid var(--green); }
+.tcol-head.blue  { background: var(--light); color: var(--blue); border-bottom: 2px solid var(--blue); }
+.tcol-head.navy  { background: #eef1f7; color: var(--navy); border-bottom: 2px solid var(--navy); }
+.tcol-head.teal  { background: #f0f9fb; color: var(--teal); border-bottom: 2px solid var(--teal); }
+.tcol ul li { font-size: 8.5pt; }
+
+/* Phase headers */
+.phase-hdr {
+  margin: 20px -52px 16px; padding: 16px 52px 16px;
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px;
+}
+.phase-hdr.ph1 { background: var(--navy); }
+.phase-hdr.ph2 { background: var(--teal); }
+.phase-hdr.ph3 { background: var(--blue); }
+.phase-hdr.ph4 { background: var(--green); }
+.phase-hdr-num {
+  font-size: 42pt; font-weight: 900; color: rgba(255,255,255,0.12);
+  line-height: 1; letter-spacing: -2px; flex-shrink: 0;
+}
+.phase-hdr-content { flex: 1; }
+.phase-hdr-phase {
+  font-size: 6.5pt; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-bottom: 2px;
+}
+.phase-hdr-title { font-size: 12pt; font-weight: 900; color: white; letter-spacing: -0.3px; line-height: 1.2; }
+.phase-hdr-weeks {
+  background: rgba(255,255,255,0.15); padding: 6px 14px; font-size: 8pt;
+  font-weight: 800; color: white; letter-spacing: 0.5px; flex-shrink: 0; align-self: center;
+}
+
+/* Week activity table */
+.wt { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 12px 0 18px; }
+.wt thead tr th {
+  padding: 8px 12px; text-align: left; font-weight: 800; font-size: 6.5pt;
+  letter-spacing: 1px; text-transform: uppercase; background: var(--offwhite);
+  border-bottom: 2px solid var(--border); color: var(--gray);
+}
+.wt thead tr th:first-child { color: var(--navy); background: #eef1f7; }
+.wt td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.45; color: #2a2a3e; }
+.wt tr:last-child td { border-bottom: none; }
+.wt td:first-child { font-weight: 700; color: var(--navy); font-size: 7.5pt; white-space: nowrap; }
+.wt td.wt-op { color: var(--blue); font-size: 7.5pt; }
+.wt td.wt-del { color: var(--green); font-size: 7.5pt; font-weight: 600; }
+
+/* Milestone block */
+.milestone {
+  display: flex; gap: 14px; margin: 10px 0; align-items: flex-start;
+}
+.ms-check {
+  width: 24px; height: 24px; background: var(--green); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.ms-check::before { content: '✓'; color: white; font-size: 11pt; font-weight: 900; }
+.ms-body { flex: 1; }
+.ms-body strong { display: block; font-size: 9pt; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+.ms-body p { font-size: 8pt; color: var(--gray); margin: 0; line-height: 1.5; }
+
+/* Deal type comparison table */
+.deal-types { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 16px 0; }
+.deal-types th { padding: 10px 12px; text-align: left; font-weight: 800; font-size: 7pt; letter-spacing: 0.8px; text-transform: uppercase; }
+.deal-types th:first-child { background: var(--offwhite); color: var(--gray); width: 30%; }
+.deal-types th.th-buyout  { background: var(--navy); color: white; }
+.deal-types th.th-growth  { background: var(--blue); color: white; }
+.deal-types th.th-carve   { background: var(--teal); color: white; }
+.deal-types td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.4; }
+.deal-types tr:nth-child(odd) td  { background: var(--offwhite); }
+.deal-types tr:nth-child(even) td { background: var(--white); }
+.deal-types td:first-child { font-weight: 700; color: var(--navy); font-size: 8pt; }
+.deal-types td.c-buyout { color: var(--navy); font-weight: 600; }
+.deal-types td.c-growth { color: var(--blue); font-weight: 600; }
+.deal-types td.c-carve  { color: var(--teal); font-weight: 600; }
+
+/* RACI table */
+.raci { width: 100%; border-collapse: collapse; font-size: 7.5pt; margin: 14px 0; }
+.raci th { padding: 8px 10px; text-align: center; font-weight: 800; font-size: 6.5pt; letter-spacing: 0.8px; text-transform: uppercase; background: var(--navy); color: white; }
+.raci th:first-child { text-align: left; background: #001540; }
+.raci td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: center; }
+.raci td:first-child { text-align: left; font-weight: 600; color: var(--navy); }
+.raci tr:nth-child(odd) td  { background: var(--offwhite); }
+.raci tr:nth-child(even) td { background: var(--white); }
+.raci .r  { color: var(--blue);  font-weight: 900; font-size: 9pt; }
+.raci .a  { color: var(--navy);  font-weight: 900; font-size: 9pt; }
+.raci .c  { color: var(--green); font-weight: 700; }
+.raci .i  { color: var(--gray);  font-weight: 400; }
+
+.cta-block {
+  background: var(--navy); padding: 30px 52px; text-align: center;
+  position: relative; overflow: hidden; margin: 16px -52px -32px;
+}
+.cta-block::before { content: ''; position: absolute; left: 0; bottom: 0; width: 140px; height: 140px; background: var(--blue); clip-path: polygon(0 0, 0 100%, 100% 100%); opacity: 0.18; }
+.cta-block::after  { content: ''; position: absolute; right: 0; top: 0; width: 90px; height: 90px; background: var(--yellow); clip-path: polygon(100% 0, 100% 100%, 0 0); opacity: 0.25; }
+.cta-block h3 { color: white; font-size: 14pt; font-weight: 900; margin: 0 0 8px; position: relative; z-index: 2; text-transform: none; letter-spacing: -0.3px; }
+.cta-block p  { color: rgba(255,255,255,0.55); font-size: 9pt; margin: 0 0 18px; position: relative; z-index: 2; }
+.cta-btn { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 9pt; font-weight: 900; padding: 10px 28px; letter-spacing: 1px; text-transform: uppercase; position: relative; z-index: 2; }
+
+.page-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 16px; }
+.pf-text { font-size: 7pt; color: var(--gray); font-style: italic; }
+.pf-logo { font-size: 7pt; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); opacity: 0.4; }
+
+.hl   { color: var(--blue); font-weight: 700; }
+.hl-y { color: #b45309; font-weight: 700; }
+.hl-g { color: var(--green); font-weight: 700; }
+
+/* ══════════════════════════════════════
+   INVERTED PAGE
+══════════════════════════════════════ */
+.page.inv { background: var(--navy); }
+.inv .page-top-bar { background: rgba(255,255,255,0.08); }
+.inv .page-top-bar::after { background: var(--yellow); }
+.inv .running-header { border-bottom-color: rgba(255,255,255,0.1); }
+.inv .rh-logo { color: var(--yellow); }
+.inv .rh-title { color: rgba(255,255,255,0.3); }
+.inv p  { color: rgba(255,255,255,0.7); }
+.inv h2 { color: white; }
+.inv h3 { color: var(--yellow); }
+.inv ul li { color: rgba(255,255,255,0.7); }
+.inv ul li::before { color: var(--yellow); }
+.inv .hl { color: #7cb9ff; }
+.inv .hl-g { color: #5de6c2; }
+.inv .sec { border-top-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); }
+.inv .sec-ghost { color: white; opacity: 0.03; }
+.inv .sec-num { color: var(--yellow); }
+.inv .sec-title { color: white; }
+.inv .stat-cell { background: rgba(255,255,255,0.04); border-right-color: rgba(255,255,255,0.08); border-top-color: rgba(255,255,255,0.12); }
+.inv .stat-strip-3 .stat-cell:first-child  { border-top-color: var(--yellow); }
+.inv .stat-strip-3 .stat-cell:nth-child(2) { border-top-color: #5bb0ff; }
+.inv .stat-strip-3 .stat-cell:last-child   { border-top-color: var(--green); }
+.inv .stat-desc { color: rgba(255,255,255,0.4); }
+.inv .pq::before { color: var(--yellow); }
+.inv .pq p { color: rgba(255,255,255,0.8); }
+.inv .callout { background: rgba(255,255,255,0.05); }
+.inv .callout.green { background: rgba(14,166,110,0.08); border-left-color: var(--green); }
+.inv .callout strong { color: white; }
+.inv .callout p { color: rgba(255,255,255,0.5); }
+.inv .page-foot { border-top-color: rgba(255,255,255,0.1); }
+.inv .pf-text { color: rgba(255,255,255,0.25); }
+.inv .pf-logo { color: var(--yellow); opacity: 0.4; }
+.inv .milestone .ms-body strong { color: white; }
+.inv .milestone .ms-body p { color: rgba(255,255,255,0.5); }
+.inv .two-col { background: rgba(255,255,255,0.06); }
+.inv .tcol { background: rgba(255,255,255,0.03); }
+.inv .tcol ul li { color: rgba(255,255,255,0.7); }
+
+@media print {
+  body { background: white; }
+  .page { box-shadow: none; margin: 0; min-height: 297mm; }
+  .cover { min-height: 297mm; }
+  .page-body { flex: 1; }
+  .page-foot { margin-top: auto; }
+}
+@page { size: A4; margin: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover">
+  <div class="cover-hero-bg">8</div>
+  <div class="cover-geo-y"></div>
+  <div class="cover-geo-b"></div>
+  <div class="cover-geo-slash"></div>
+  <div class="cover-inner">
+    <div class="cover-keboola">Keboola</div>
+    <div class="cover-doc-type">Implementation Guide</div>
+    <div class="cover-h1">The 8-12 Week PE<span class="cover-h1-accent">Financial Data Foundation</span>Framework</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">A step-by-step implementation playbook for Operating Partners, portfolio CFOs, and finance leaders deploying financial consolidation infrastructure post-acquisition.</div>
+    <div class="cover-for">For: PE Operating Partners &nbsp;·&nbsp; Incoming CFOs &nbsp;·&nbsp; Finance Integration Teams</div>
+    <div class="deal-types-cover">
+      <div class="dt-cover-cell">
+        <div class="dt-cover-cell-type">Buyout</div>
+        <div class="dt-cover-cell-weeks">8 wks</div>
+        <div class="dt-cover-cell-label">Standard timeline for clean buyout with 2–5 entities</div>
+      </div>
+      <div class="dt-cover-cell">
+        <div class="dt-cover-cell-type">Growth Equity</div>
+        <div class="dt-cover-cell-weeks">8 wks</div>
+        <div class="dt-cover-cell-label">Single entity, faster cycle with API-first systems</div>
+      </div>
+      <div class="dt-cover-cell">
+        <div class="dt-cover-cell-type">Carve-out</div>
+        <div class="dt-cover-cell-weeks">10–12 wks</div>
+        <div class="dt-cover-cell-label">Extended for system separation and new entity setup</div>
+      </div>
+    </div>
+    <div class="cover-toc">
+      <div class="cover-toc-label">In this guide</div>
+      <div class="cover-toc-grid">
+        <div class="cover-toc-item">Why the first 100 days define financial visibility for the holding period</div>
+        <div class="cover-toc-item">Phase-by-phase implementation playbook with week-level detail</div>
+        <div class="cover-toc-item">What varies by deal type: Buyout vs Growth Equity vs Carve-out</div>
+        <div class="cover-toc-item">RACI for implementation ownership across the PE–CFO interface</div>
+        <div class="cover-toc-item">Milestone gates and go/no-go criteria at each phase transition</div>
+        <div class="cover-toc-item">Building toward exit readiness from day one</div>
+      </div>
+    </div>
+    <div style="font-size:7pt; color:rgba(255,255,255,0.2); font-style:italic; margin-top: auto; padding-bottom: 20px;">Companion to: From 50 Spreadsheets to One Source of Truth &nbsp;·&nbsp; Reading time: approximately 18 minutes</div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-footer-left">keboola.com &nbsp;·&nbsp; March 2026</div>
+    <div class="cover-footer-right">Keboola</div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+    <h2>Why the First<br>100 Days Define Everything</h2>
+    <p>The clock starts at close. Operating Partners want financials within 48 hours of the acquisition announcement. Lenders want covenant reporting within the first 30 days. Board packs need to reflect the new entity by the end of the first full quarter.</p>
+    <p>Meanwhile, the incoming CFO is assessing what they have to work with. Multiple ERPs. A chart of accounts that was designed for operational reporting, not PE-style board reporting. A finance team that knows how to close the books but has never had to produce a group consolidation on a monthly basis. Two weeks of discovery to understand the data landscape, then four to six weeks of manual assembly before anything reliable emerges.</p>
+    <p>This guide is a playbook for closing that gap - systematically, repeatably, and fast enough to matter in the first 100 days.</p>
+    <div class="sec sec-first">
+      <div class="sec-ghost">01</div>
+      <div class="sec-label"><div class="sec-num">01</div><div class="sec-title">The Structural Problem the Framework Is Designed to Solve</div></div>
+    </div>
+    <div class="stat-strip stat-strip-3">
+      <div class="stat-cell"><div class="stat-big">8 wks</div><div class="stat-desc">typical time for an incoming CFO to produce a reliable first financial baseline post-acquisition</div></div>
+      <div class="stat-cell"><div class="stat-big">70%</div><div class="stat-desc">of finance analyst time spent on data gathering and compilation - not analysis or insight</div></div>
+      <div class="stat-cell"><div class="stat-big">3–4 wks</div><div class="stat-desc">typical reporting lag - the board sees data that is already a month old before they read it</div></div>
+    </div>
+    <p>Each of these figures represents a structural failure - not a talent or effort problem. The systems in a newly-acquired business were built to serve that business. They were not built to feed an Operating Partner function with live, cross-entity financial visibility.</p>
+    <p>The framework in this guide is a response to that structure. It does not ask portfolio companies to replace their systems. It builds a layer above those systems that translates their outputs into a single, current, board-ready picture - and it does so in a sequence that generates value at each step, not just at the end.</p>
+    <div class="pq">
+      <p>The standard approach treats the data infrastructure problem as a year-two initiative. The firms that move fastest treat it as a week-one priority - and their first-year reporting reflects the difference.</p>
+    </div>
+    <h3>What the framework delivers at completion</h3>
+    <ul>
+      <li>Automated monthly consolidation running without manual intervention</li>
+      <li>Live financial and operational dashboard accessible to the Operating Partner</li>
+      <li>Journal entry-level traceability from every board number back to source transactions</li>
+      <li>Anomaly detection and variance alerts configured for the specific KPIs that matter for this business</li>
+      <li>Exit-ready financial architecture that accelerates future due diligence</li>
+    </ul>
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+
+    <div class="phase-hdr ph1">
+      <div class="phase-hdr-num">1</div>
+      <div class="phase-hdr-content">
+        <div class="phase-hdr-phase">Phase 1</div>
+        <div class="phase-hdr-title">Rapid Assessment &amp; Source Discovery</div>
+      </div>
+      <div class="phase-hdr-weeks">Weeks 1–2</div>
+    </div>
+
+    <p>Before any technical work begins, the team needs to know what it is connecting to. This phase is a structured data landscape audit - not a general IT review, but a specific inventory of every financial and operational data source that will feed the consolidation layer.</p>
+
+    <h3>What the assessment covers</h3>
+    <table class="wt">
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>OP sees</th>
+          <th>Deliverable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Source system inventory</td>
+          <td class="wt-op">ERP list, versions, data quality ratings</td>
+          <td class="wt-del">Confirmed source manifest</td>
+        </tr>
+        <tr>
+          <td>Chart of accounts mapping</td>
+          <td class="wt-op">Gaps and overlap across entities</td>
+          <td class="wt-del">Unified COA taxonomy draft</td>
+        </tr>
+        <tr>
+          <td>Close cycle documentation</td>
+          <td class="wt-op">Timeline by entity, manual steps flagged</td>
+          <td class="wt-del">Close calendar with automation targets</td>
+        </tr>
+        <tr>
+          <td>Access and credentials audit</td>
+          <td class="wt-op">Blockers and dependencies identified</td>
+          <td class="wt-del">API / connector readiness scorecard</td>
+        </tr>
+        <tr>
+          <td>KPI definition workshop</td>
+          <td class="wt-op">Priority metrics confirmed</td>
+          <td class="wt-del">KPI dictionary and calculation logic</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout teal">
+      <strong>The KPI definition workshop is the most underestimated step in Phase 1.</strong>
+      <p>Every organisation uses the same words to mean different things. "Revenue" might be gross billings in one entity and net of refunds in another. "EBITDA" may or may not include management fees. Establishing agreed definitions before building the consolidation layer saves weeks of rework later - and prevents the first board pack from showing numbers nobody can agree on.</p>
+    </div>
+
+    <h3>Phase 1 exit criteria</h3>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>Source manifest complete and signed off</strong><p>Every financial and operational data source documented, with data quality rating and connector pathway confirmed.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>Unified chart of accounts taxonomy agreed</strong><p>Operating Partner and CFO have aligned on the reporting taxonomy that will govern all consolidated outputs.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>KPI dictionary finalised</strong><p>Every metric has an agreed definition, calculation logic, and data source - in writing, not just in a meeting.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>Connector access provisioned</strong><p>API keys, read credentials, and service accounts in place for all primary sources. No blockers to Phase 2.</p></div>
+    </div>
+
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+
+    <div class="phase-hdr ph2">
+      <div class="phase-hdr-num">2</div>
+      <div class="phase-hdr-content">
+        <div class="phase-hdr-phase">Phase 2</div>
+        <div class="phase-hdr-title">Core Infrastructure Build</div>
+      </div>
+      <div class="phase-hdr-weeks">Weeks 3–4</div>
+    </div>
+
+    <p>With the source landscape documented and access provisioned, Phase 2 builds the extraction and transformation layer. The goal is automated, scheduled data movement from every source into a single normalised staging environment - running without manual intervention.</p>
+
+    <table class="wt">
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>OP sees</th>
+          <th>Deliverable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Connector build &amp; test</td>
+          <td class="wt-op">Live connection status per source</td>
+          <td class="wt-del">All sources extracting to staging</td>
+        </tr>
+        <tr>
+          <td>Transformation logic</td>
+          <td class="wt-op">COA mapping applied and validated</td>
+          <td class="wt-del">Normalised data model in place</td>
+        </tr>
+        <tr>
+          <td>Historical data load</td>
+          <td class="wt-op">24 months minimum loaded and reconciled</td>
+          <td class="wt-del">Historical baseline confirmed</td>
+        </tr>
+        <tr>
+          <td>Reconciliation checks</td>
+          <td class="wt-op">Automated vs manual totals compared</td>
+          <td class="wt-del">Reconciliation report, variance &lt;0.1%</td>
+        </tr>
+        <tr>
+          <td>Schedule and alerting</td>
+          <td class="wt-op">Pipeline run log visible</td>
+          <td class="wt-del">Nightly pipeline operational</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout blue">
+      <strong>Journal entry level, not KPI aggregation - the distinction that matters at exit.</strong>
+      <p>KPI aggregation pulls summary numbers side by side. Journal entry level consolidation means every board number traces back to the source transaction. When a buyer's accounting firm runs due diligence, they will want to trace from EBITDA to GL entries. Portfolio companies with this architecture move through diligence in weeks. Those without it generate months of remediation work at the worst possible time.</p>
+    </div>
+
+    <h3>Phase 2 exit criteria</h3>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>All connectors live and running on schedule</strong><p>Every source extracting automatically. No manual steps required to refresh the data.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>24 months of historical data loaded and reconciled</strong><p>Automated totals reconcile to prior management accounts within 0.1% - documented in a sign-off report.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>Nightly pipeline confirmed stable for five consecutive days</strong><p>No failed runs, no manual interventions. The pipeline is considered production-ready.</p></div>
+    </div>
+
+    <div class="phase-hdr ph3" style="margin-top:20px;">
+      <div class="phase-hdr-num">3</div>
+      <div class="phase-hdr-content">
+        <div class="phase-hdr-phase">Phase 3</div>
+        <div class="phase-hdr-title">Financial Consolidation Layer</div>
+      </div>
+      <div class="phase-hdr-weeks">Weeks 5–6</div>
+    </div>
+
+    <p>Phase 3 builds the consolidation logic above the normalised data model - intercompany eliminations, currency conversion, minority interest calculations, and the transformation from GL entries to the group P&amp;L, balance sheet, and cash flow statement the board will see.</p>
+
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+
+    <table class="wt">
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>OP sees</th>
+          <th>Deliverable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Intercompany elimination rules</td>
+          <td class="wt-op">Elimination entries visible per period</td>
+          <td class="wt-del">Automated elimination logic</td>
+        </tr>
+        <tr>
+          <td>Currency conversion layer</td>
+          <td class="wt-op">FX rates and conversion method confirmed</td>
+          <td class="wt-del">Multi-currency consolidation active</td>
+        </tr>
+        <tr>
+          <td>Group P&amp;L, BS, CF build</td>
+          <td class="wt-op">Draft board-format statements</td>
+          <td class="wt-del">Automated group financial statements</td>
+        </tr>
+        <tr>
+          <td>Management accounts pack</td>
+          <td class="wt-op">First automated pack vs prior manual</td>
+          <td class="wt-del">Reconciled pack, reviewed by CFO</td>
+        </tr>
+        <tr>
+          <td>Variance commentary framework</td>
+          <td class="wt-op">Auto-flagged variances above threshold</td>
+          <td class="wt-del">Threshold rules configured</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <strong>The first automated pack is a milestone, not a launch.</strong>
+      <p>When the first automated management accounts pack is produced, it should be run in parallel with the last manual process - not as a replacement. This parallel run produces the reconciliation report that gives the CFO and Operating Partner confidence to retire the manual process and is the foundation of the audit trail.</p>
+    </div>
+
+    <h3>Phase 3 exit criteria</h3>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>Automated group financial statements reconcile to audited accounts</strong><p>P&amp;L, balance sheet, and cash flow for the last two completed periods agree to the last set of audited financials within agreed materiality thresholds.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>CFO has reviewed and signed off the first automated pack</strong><p>The CFO has reviewed the automated pack against the manual process, documented variances, and confirmed the logic is correct.</p></div>
+    </div>
+    <div class="milestone">
+      <div class="ms-check"></div>
+      <div class="ms-body"><strong>Operating Partner can access live group view</strong><p>The dashboard is live and accessible. The Operating Partner does not need to request a file - they can see current consolidated numbers themselves.</p></div>
+    </div>
+
+    <div class="phase-hdr ph4" style="margin-top:20px;">
+      <div class="phase-hdr-num">4</div>
+      <div class="phase-hdr-content">
+        <div class="phase-hdr-phase">Phase 4</div>
+        <div class="phase-hdr-title">Reporting, Analytics &amp; Automated Alerts</div>
+      </div>
+      <div class="phase-hdr-weeks">Weeks 7–8+</div>
+    </div>
+
+    <p>With the financial consolidation layer stable, Phase 4 expands the scope to operational data, benchmarking, and automated anomaly detection. This is where the investment in the foundation pays forward into the holding period.</p>
+
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+
+    <table class="wt">
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>OP sees</th>
+          <th>Deliverable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Operational data connectors</td>
+          <td class="wt-op">CRM, ops, HR data alongside financials</td>
+          <td class="wt-del">Unified financial + operational view</td>
+        </tr>
+        <tr>
+          <td>Portfolio benchmarking layer</td>
+          <td class="wt-op">KPI comparisons across portfolio</td>
+          <td class="wt-del">Benchmarking dashboard live</td>
+        </tr>
+        <tr>
+          <td>Anomaly detection rules</td>
+          <td class="wt-op">Auto-alerts on threshold breaches</td>
+          <td class="wt-del">Alert library configured and tested</td>
+        </tr>
+        <tr>
+          <td>Board pack automation</td>
+          <td class="wt-op">Pack generated automatically at close</td>
+          <td class="wt-del">Scheduled board report pipeline</td>
+        </tr>
+        <tr>
+          <td>CFO self-service tooling</td>
+          <td class="wt-op">Finance team building own queries</td>
+          <td class="wt-del">Training completed, team self-sufficient</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pq yellow">
+      <p>The goal of Phase 4 is not just to automate reports the CFO was already producing manually. It is to make visible things that were previously invisible - particularly the operational signals that appear two quarters before a financial problem surfaces.</p>
+    </div>
+
+    <div class="sec sec-first">
+      <div class="sec-ghost">02</div>
+      <div class="sec-label"><div class="sec-num">02</div><div class="sec-title">What Changes by Deal Type</div></div>
+    </div>
+
+    <p>The four-phase framework applies across deal types, but the specific complexity drivers and timeline risks differ materially between a standard buyout, a growth equity investment, and a carve-out. The table below captures the most important variations.</p>
+
+    <table class="deal-types">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th class="th-buyout">Buyout</th>
+          <th class="th-growth">Growth Equity</th>
+          <th class="th-carve">Carve-out</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Typical timeline</td>
+          <td class="c-buyout">8 weeks</td>
+          <td class="c-growth">8 weeks</td>
+          <td class="c-carve">10–12 weeks</td>
+        </tr>
+        <tr>
+          <td>Entity complexity</td>
+          <td class="c-buyout">2–6 entities, established systems</td>
+          <td class="c-growth">1–2 entities, often API-first</td>
+          <td class="c-carve">New entity, systems to be separated</td>
+        </tr>
+        <tr>
+          <td>Primary timeline risk</td>
+          <td class="c-buyout">COA fragmentation, legacy ERPs</td>
+          <td class="c-growth">Rapid growth making history less useful</td>
+          <td class="c-carve">TSA dependencies, system separation</td>
+        </tr>
+        <tr>
+          <td>Historical data</td>
+          <td class="c-buyout">24–36 months, usually clean</td>
+          <td class="c-growth">12–24 months; may have gaps</td>
+          <td class="c-carve">Limited standalone history</td>
+        </tr>
+        <tr>
+          <td>Phase 1 focus</td>
+          <td class="c-buyout">COA normalisation across entities</td>
+          <td class="c-growth">Metrics definition (growth KPIs)</td>
+          <td class="c-carve">New COA design from scratch</td>
+        </tr>
+        <tr>
+          <td>Reporting priority</td>
+          <td class="c-buyout">Group consolidation, covenant tracking</td>
+          <td class="c-growth">Unit economics, ARR, NRR, burn</td>
+          <td class="c-carve">Standalone P&amp;L, cost allocation</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+
+    <div class="sec sec-first">
+      <div class="sec-ghost">03</div>
+      <div class="sec-label"><div class="sec-num">03</div><div class="sec-title">RACI: Implementation Ownership Across the PE–CFO Interface</div></div>
+    </div>
+
+    <p>One of the most common reasons implementations run over time is unclear ownership - particularly at the interface between the PE Operating Partner function and the portfolio company CFO's team. The RACI below maps the critical decisions and activities in the framework to the roles that should own, approve, consult, or receive information.</p>
+
+    <table class="raci">
+      <thead>
+        <tr>
+          <th>Activity / Decision</th>
+          <th>OP</th>
+          <th>CFO</th>
+          <th>Finance Team</th>
+          <th>Keboola</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>KPI definition and sign-off</td>
+          <td class="a">A</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+          <td class="c">C</td>
+        </tr>
+        <tr>
+          <td>COA taxonomy approval</td>
+          <td class="a">A</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+          <td class="c">C</td>
+        </tr>
+        <tr>
+          <td>Connector access provisioning</td>
+          <td class="i">I</td>
+          <td class="a">A</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+        </tr>
+        <tr>
+          <td>Transformation logic build</td>
+          <td class="i">I</td>
+          <td class="c">C</td>
+          <td class="c">C</td>
+          <td class="r">R</td>
+        </tr>
+        <tr>
+          <td>Reconciliation sign-off</td>
+          <td class="i">I</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+          <td class="a">A</td>
+        </tr>
+        <tr>
+          <td>Board pack template design</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+          <td class="i">I</td>
+          <td class="c">C</td>
+        </tr>
+        <tr>
+          <td>Anomaly alert threshold setting</td>
+          <td class="c">C</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+          <td class="a">A</td>
+        </tr>
+        <tr>
+          <td>Phase gate approval (go/no-go)</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+          <td class="i">I</td>
+          <td class="i">I</td>
+        </tr>
+        <tr>
+          <td>Finance team training</td>
+          <td class="i">I</td>
+          <td class="a">A</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+        </tr>
+        <tr>
+          <td>Ongoing pipeline monitoring</td>
+          <td class="i">I</td>
+          <td class="a">A</td>
+          <td class="r">R</td>
+          <td class="c">C</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:7.5pt; color:var(--gray); margin-top:4px;"><strong style="color:var(--navy)">R</strong> = Responsible &nbsp; <strong style="color:var(--navy)">A</strong> = Accountable &nbsp; <strong style="color:var(--green)">C</strong> = Consulted &nbsp; I = Informed</p>
+
+    <div class="callout">
+      <strong>The most common RACI failure: the Operating Partner as Accountable on technical activities.</strong>
+      <p>Operating Partners are often designated as accountable for implementation progress - but the practical activities (access provisioning, reconciliation, training) sit with the CFO's team. When accountability and responsibility are in different organisations with different incentives, timelines slip. The framework works best when the CFO is Accountable for Phase 1–3 delivery, and the Operating Partner holds the phase gate approval authority.</p>
+    </div>
+
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 8 - INVERTED -->
+<div class="page cp inv">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+    <div class="sec sec-first">
+      <div class="sec-ghost">04</div>
+      <div class="sec-label"><div class="sec-num">04</div><div class="sec-title">Building Toward Exit Readiness from Day One</div></div>
+    </div>
+    <p>The natural instinct is to focus the 8-12 week framework on the immediate need: getting reliable financials in front of the Operating Partner and the board. That is the right first priority. But the decisions made in weeks one through eight have a second audience: the future acquirer, running due diligence three to five years from now.</p>
+    <p>The choices that feel like implementation details - journal entry vs KPI aggregation, data lineage documentation, transformation logic versioning - are the same choices that will define how smooth or painful the exit process is.</p>
+
+    <div class="stat-strip stat-strip-3">
+      <div class="stat-cell"><div class="stat-big">4–6</div><div class="stat-desc">weeks saved in exit due diligence when financial architecture has full journal entry traceability</div></div>
+      <div class="stat-cell"><div class="stat-big">3×</div><div class="stat-desc">more likely to receive a clean offer - fewer price chips when data room questions have immediate answers</div></div>
+      <div class="stat-cell"><div class="stat-big">24 mo</div><div class="stat-desc">minimum history a buyer wants to see in the data room - and it needs to be traceable, not summarised</div></div>
+    </div>
+
+    <h3>What exit-ready financial architecture looks like</h3>
+    <ul>
+      <li><span class="hl">Complete data lineage</span> - every board-level figure traces back to a source transaction in an auditable log</li>
+      <li><span class="hl-g">No manual adjustments without documentation</span> - every override or adjustment has a record of who made it, when, and why</li>
+      <li><span class="hl">Consistent methodology across the holding period</span> - same COA, same consolidation rules, same KPI definitions from day one through exit</li>
+      <li><span class="hl-g">Automated reconciliation reports</span> - available on demand, not just at quarter-end close</li>
+    </ul>
+
+    <div class="pq dark">
+      <p>The firms that get the best exit outcomes are not the ones that scramble to clean up their data room six months before launching a process. They are the ones that built a clean, traceable, auditable financial picture in the first hundred days - and maintained it.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-ghost">05</div>
+      <div class="sec-label"><div class="sec-num">05</div><div class="sec-title">Common Implementation Risks and How to Manage Them</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="tcol">
+        <div class="tcol-head red">Risks that delay the timeline</div>
+        <ul>
+          <li>Access provisioning blocked by IT or legacy policy</li>
+          <li>COA mapping scope expands during Phase 1</li>
+          <li>Historical data quality issues requiring manual remediation</li>
+          <li>Parallel run reveals material reconciliation gaps</li>
+          <li>Finance team capacity unavailable during busy close periods</li>
+        </ul>
+      </div>
+      <div class="tcol">
+        <div class="tcol-head green">Mitigation strategies</div>
+        <ul>
+          <li>Provision access in week one - before connectors are built</li>
+          <li>Freeze COA scope at Phase 1 sign-off; post-launch additions go through change control</li>
+          <li>Load 24 months minimum; flag quality issues as known exceptions</li>
+          <li>Agree materiality thresholds before the parallel run, not after</li>
+          <li>Schedule Phase 3 parallel run to avoid month-end close window</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-foot"><div class="pf-text">The 8-12 Week PE Financial Data Foundation Framework · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page cp">
+  <div class="page-top-bar"></div>
+  <div class="page-body">
+    <div class="running-header"><div class="rh-logo">Keboola</div><div class="rh-title">The 8-12 Week PE Financial Data Foundation Framework</div></div>
+    <div class="sec sec-first">
+      <div class="sec-ghost">06</div>
+      <div class="sec-label"><div class="sec-num">06</div><div class="sec-title">Making This a Repeatable PE Operating Capability</div></div>
+    </div>
+    <p>The first implementation takes eight to twelve weeks. The second takes four. The fifth takes two. The compounding value of the framework is not just the infrastructure it builds in a single portfolio company - it is the Operating Partner function that gets faster and more capable with each deployment.</p>
+    <div class="two-col">
+      <div class="tcol">
+        <div class="tcol-head navy">First acquisition</div>
+        <ul>
+          <li>8–12 weeks to full implementation</li>
+          <li>COA taxonomy built from scratch</li>
+          <li>KPI definitions defined and agreed</li>
+          <li>Connector library built for first set of ERPs</li>
+          <li>Board pack template designed</li>
+        </ul>
+      </div>
+      <div class="tcol">
+        <div class="tcol-head blue">Third acquisition onward</div>
+        <ul>
+          <li>2–4 weeks to full implementation</li>
+          <li>COA taxonomy already exists - mapping only</li>
+          <li>KPI definitions reused and adapted</li>
+          <li>Most connectors already built and tested</li>
+          <li>Board pack template deployed on day one</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pq green">
+      <p>The firms that deploy this framework across five or more acquisitions are not just getting faster financial visibility. They are building a genuine operating advantage - the ability to onboard a new company into their monitoring infrastructure before the first board meeting.</p>
+    </div>
+
+    <h3>How to start</h3>
+    <p>The right starting point is always the current acquisition - not a portfolio-wide programme. The questions to answer in week one:</p>
+    <ul>
+      <li>How many entities are in scope for the initial consolidation?</li>
+      <li>What ERP systems are in use, and what connectors exist for each?</li>
+      <li>What are the five KPIs the Operating Partner most needs to see monthly?</li>
+      <li>Who, specifically, will own Phase 1 delivery from the CFO's side?</li>
+    </ul>
+
+    <div class="callout">
+      <strong>You do not need a perfect data landscape to start. You need a defined scope.</strong>
+      <p>The most common reason implementations are delayed is waiting for the right moment - after the audit, after the ERP upgrade, after the finance team hire is in place. The right moment is now, with the systems and data you have. The framework is designed to work with legacy ERPs, incomplete histories, and under-resourced finance teams. Start narrow, deliver quickly, expand from a position of confidence.</p>
+    </div>
+
+    <div class="cta-block">
+      <h3>Ready to deploy the framework at your next acquisition?</h3>
+      <p>Request a scoping session or download our implementation checklist - built for week-one deployment.</p>
+      <div class="cta-btn">keboola.com</div>
+    </div>
+    <div class="page-foot" style="margin-top:16px;"><div class="pf-text">Kristyna Kaucka · Keboola Content Marketing · March 2026</div><div class="pf-logo">Keboola</div></div>
+  </div>
+</div>
+
+</body>
+</html>
